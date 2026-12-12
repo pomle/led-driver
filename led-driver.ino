@@ -92,6 +92,8 @@ LEDProgram* programs[] = {
   &kitt,
 };
 
+const byte NUM_PROGRAMS = sizeof(programs) / sizeof(programs[0]);
+
 byte programIndex = 0;
 
 PlayContext context;
@@ -104,6 +106,14 @@ void setup() {
 
   EEPROM.get(PROGRAM_INDEX_ADDRESS, programIndex);
   EEPROM.get(DIRECTION_ADDRESS, context.direction);
+
+  // Unwritten EEPROM reads as 0xFF; fall back to defaults on invalid values
+  if (programIndex >= NUM_PROGRAMS) {
+    programIndex = 0;
+  }
+  if (context.direction != 1 && context.direction != -1) {
+    context.direction = 1;
+  }
 
   delay(2000);  // power-up safety delay
   FastLED.addLeds<LED_TYPE, LED_PIN, COLOR_ORDER>(leds, NUM_LEDS).setCorrection(TypicalLEDStrip);
@@ -188,8 +198,7 @@ bool PlayRoutine() {
 }
 
 void ToggleProgram() {
-  int len = sizeof(programs) / sizeof(programs[0]);
-  programIndex = (programIndex + 1) % len;
+  programIndex = (programIndex + 1) % NUM_PROGRAMS;
   program = programs[programIndex];
   EEPROM.put(PROGRAM_INDEX_ADDRESS, programIndex);
 }
