@@ -143,7 +143,8 @@ void HandleBrightness() {
     brightness - 10,
     0, 1000,
     4, MAX_BRIGHTNESS);
-  
+  brightness = constrain(brightness, 4, MAX_BRIGHTNESS);
+
   FastLED.setBrightness(brightness);
 }
 
