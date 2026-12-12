@@ -1,5 +1,7 @@
+#pragma once
+
 #include <FastLED.h>
-#import "context.hpp"
+#include "context.hpp"
 
 class LEDProgram {
 public:

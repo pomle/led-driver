@@ -1,8 +1,8 @@
 #include <FastLED.h>
 #include <EEPROM.h>
-#import "context.hpp"
+#include "context.hpp"
 #include "config.hpp"
-#import "LEDProgram.hpp"
+#include "LEDProgram.hpp"
 #include "PaletteProgram.hpp"
 #include "StarProgram.hpp"
 #include "KITTProgram.hpp"

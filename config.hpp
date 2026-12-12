@@ -1,3 +1,5 @@
+#pragma once
+
 #define PLAY_BUTTON 10
 #define COLOR_BUTTON 8
 #define BRIGHTNESS_PIN A1

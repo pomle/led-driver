@@ -1,6 +1,6 @@
 #include <FastLED.h>
 #include "KITTProgram.hpp"
-#import "config.hpp"
+#include "config.hpp"
 
 KITTProgram::KITTProgram() {
   
